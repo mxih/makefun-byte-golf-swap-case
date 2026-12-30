@@ -1,1 +1,4 @@
-import{readFileSync as r,writeSync as w}from'fs';let d=r(0).map(b=>(b|32)>96&&(b|32)<123?b^32:b);w(1,d.toString().replace(/\n*$/,'\n'))
+import{readFileSync as r,writeFileSync as w,readdirSync as d}from'node:fs';
+let i=process.env.MAKEFUN_INPUT_DIR??'/input',o=process.env.MAKEFUN_OUTPUT_DIR??'/output',n=d(i)[0];
+let b=r(i+'/'+n).map(c=>(c|32)>96&&(c|32)<123?c^32:c);
+w(o+'/'+n.slice(0,-3)+'.out',b);
